@@ -1,0 +1,38 @@
+{
+  "network": "testnet",
+  "mode": "testnet",
+  "scenarios": [
+    {
+      "scenario_name": "wrong_signature_p2pkh",
+      "is_valid": false,
+      "script_sig_hex": "483045022100bb52d8d80a0a3f61d17c86b63928fc7e79c1ee8367c63392968c89ccd95ff4a702203882463a86d5f5cb765dea4c040f29007f70db2e922343fb5d1e1dcb0bc75f48012103a6ede77c71d4b9d645dd1798482935dbcf9f698d250785b213d555b04b4f6c60",
+      "script_pubkey_hex": "76a914f7b6fb5a3b79af93bf501a718707cf3f276b7d7388ac",
+      "redeem_script_hex": null,
+      "error_reason": "VerifyScriptError: scriptPubKey returned false"
+    },
+    {
+      "scenario_name": "invalid_pubkey_p2pkh",
+      "is_valid": false,
+      "script_sig_hex": "47304402206d13351e94fe6240ff1b44eec8813e6560bdec2e6b2d34dc932c9e9cb01a90db02204042fe669bf6f0299fddec57748025d25e5fc2f17d41c646a73e52774b3c71f6012103691dbda13759d9d326f182ec44ec2627355cce3e2fc2b44e59f5e64f4e6e35bf",
+      "script_pubkey_hex": "76a914f7b6fb5a3b79af93bf501a718707cf3f276b7d7388ac",
+      "redeem_script_hex": null,
+      "error_reason": "VerifyOpFailedError: EvalScript: OP_EQUALVERIFY failed"
+    },
+    {
+      "scenario_name": "missing_signature_multisig",
+      "is_valid": false,
+      "script_sig_hex": "0047304402202318f1534dbeddf77b02940bad1fee080f30eb586581f7cec1f657ebff5b4bea022010e2501029c1cea71c3ec762b1469ee3d371de07794ef04a3aa7469a3b0060660147522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2102aa3ec98dde69aec4583d130002eae183acb6616e79b16ab5aa2cf8024407570b52ae",
+      "script_pubkey_hex": "a91493e54b6e72d5e2e6422e8f87a483cb7d726a6cd887",
+      "redeem_script_hex": "522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2102aa3ec98dde69aec4583d130002eae183acb6616e79b16ab5aa2cf8024407570b52ae",
+      "error_reason": "ArgumentsInvalidError: EvalScript: OP_CHECKMULTISIG args invalid: missing dummy value"
+    },
+    {
+      "scenario_name": "mismatched_redeem_script",
+      "is_valid": false,
+      "script_sig_hex": "0047304402200a7474223fb33e75a9dc1ba556917b72e075be36c36f8a24eba19c83466bec3302203db10628c6543f2588e892349d094a276240d89ca2249dc2d4765a38d816074401473044022061feb4a3cc404c49184940ca3517aee10d0051cfa37af48f0cd8b1d07859489702201525fd0e3e86d2060e74e1db80433a4cf1001028d57cf82410750a05d7787f5c0147522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2103691dbda13759d9d326f182ec44ec2627355cce3e2fc2b44e59f5e64f4e6e35bf52ae",
+      "script_pubkey_hex": "a91493e54b6e72d5e2e6422e8f87a483cb7d726a6cd887",
+      "redeem_script_hex": "522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2103691dbda13759d9d326f182ec44ec2627355cce3e2fc2b44e59f5e64f4e6e35bf52ae",
+      "error_reason": "VerifyScriptError: scriptPubKey returned false"
+    }
+  ]
+}

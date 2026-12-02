@@ -1,0 +1,78 @@
+{
+  "branch": "feat/khanh-security",
+  "commit": "39dfef08d0be2eb9efc2dcbe8700667a8b9bb733",
+  "run_at_utc": "2026-12-02T06:43:58.670998+00:00",
+  "network": "testnet",
+  "engine": "python-bitcoinlib VerifyScript",
+  "flags": [
+    "SCRIPT_VERIFY_P2SH"
+  ],
+  "results": [
+    {
+      "scenario_name": "valid_p2pkh_control",
+      "is_valid": true,
+      "script_sig_hex": "473044022014050ac4ae0470c768b843f6bddad90324606f2db6bb85287099d936cb9016fc02200241a072366bd3028f1b5e26c8c905f5fb51f0bd53c5500d243a3f4dc2b51691012103a6ede77c71d4b9d645dd1798482935dbcf9f698d250785b213d555b04b4f6c60",
+      "script_pubkey_hex": "76a914f7b6fb5a3b79af93bf501a718707cf3f276b7d7388ac",
+      "redeem_script_hex": null,
+      "error_reason": null,
+      "category": "control",
+      "expected_valid": true,
+      "matches_mock": true
+    },
+    {
+      "scenario_name": "valid_multisig_2of2_control",
+      "is_valid": true,
+      "script_sig_hex": "00473044022063d06ce7393ecfcbca982aa87ca32e417a824f881a3363b50679b68795e472ea02203e008836571a9af323710a402584a8ecb78537558e62ad591c15bff3a00a3d1b01483045022100d9dcbd661c3db71bbb14a426696bdd52e1ae06fe46cfaf68db1c028824ff62c802206d8f7812ebc5b69bfcd8921f5c518e3844aad2cb440ac3af0a15e41aca47ed810147522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2102aa3ec98dde69aec4583d130002eae183acb6616e79b16ab5aa2cf8024407570b52ae",
+      "script_pubkey_hex": "a91493e54b6e72d5e2e6422e8f87a483cb7d726a6cd887",
+      "redeem_script_hex": "522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2102aa3ec98dde69aec4583d130002eae183acb6616e79b16ab5aa2cf8024407570b52ae",
+      "error_reason": null,
+      "category": "control",
+      "expected_valid": true,
+      "matches_mock": true
+    },
+    {
+      "scenario_name": "wrong_signature_p2pkh",
+      "is_valid": false,
+      "script_sig_hex": "473044022018a5194ba596c55ab6e10c44afb5bcce6edb8bfc7383d45184cdd5b33a57385002207089873526ee194bfb6ce06154a1a339b9724d22d0dfcbb5eeac797405334f08012103a6ede77c71d4b9d645dd1798482935dbcf9f698d250785b213d555b04b4f6c60",
+      "script_pubkey_hex": "76a914f7b6fb5a3b79af93bf501a718707cf3f276b7d7388ac",
+      "redeem_script_hex": null,
+      "error_reason": "VerifyScriptError: scriptPubKey returned false",
+      "category": "negative",
+      "expected_valid": false,
+      "matches_mock": true
+    },
+    {
+      "scenario_name": "invalid_pubkey_p2pkh",
+      "is_valid": false,
+      "script_sig_hex": "47304402205df6d151a2db707397b458207d778a73fd1dbf8be5aad94f63b393f5784bd45f02207411335d572718a270fb06deea5f4a4419e570df721ae2f2f350771e5db7518a012103691dbda13759d9d326f182ec44ec2627355cce3e2fc2b44e59f5e64f4e6e35bf",
+      "script_pubkey_hex": "76a914f7b6fb5a3b79af93bf501a718707cf3f276b7d7388ac",
+      "redeem_script_hex": null,
+      "error_reason": "VerifyOpFailedError: EvalScript: OP_EQUALVERIFY failed",
+      "category": "negative",
+      "expected_valid": false,
+      "matches_mock": true
+    },
+    {
+      "scenario_name": "missing_signature_multisig",
+      "is_valid": false,
+      "script_sig_hex": "00483045022100f235f40e7fa8fdb71b86aa66137b954c1cfdcb1dc9f734c938ba50d079a881f502203c82a5ad95ebdedd5b37b51ae5ec5bef61a8c80fb4654a4430c09a8aa122120b0147522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2102aa3ec98dde69aec4583d130002eae183acb6616e79b16ab5aa2cf8024407570b52ae",
+      "script_pubkey_hex": "a91493e54b6e72d5e2e6422e8f87a483cb7d726a6cd887",
+      "redeem_script_hex": "522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2102aa3ec98dde69aec4583d130002eae183acb6616e79b16ab5aa2cf8024407570b52ae",
+      "error_reason": "ArgumentsInvalidError: EvalScript: OP_CHECKMULTISIG args invalid: missing dummy value",
+      "category": "negative",
+      "expected_valid": false,
+      "matches_mock": true
+    },
+    {
+      "scenario_name": "mismatched_redeem_script",
+      "is_valid": false,
+      "script_sig_hex": "004730440220465495ab5e6de83017234085ced6ebd407be0e259f32941e676f2b69fafaa6e902203af1f3c70962119285971ee545538bcdc451684b98a7002721527315ab7de09a01483045022100db8cc270f79ee08250cfe99287470d3ff5d7dc8d3a37f5e54da108872233d08a02204d0428cc5ca1b99f1b61c27233d9cf20741ea30252e578377a6f4688590587f90147522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2103691dbda13759d9d326f182ec44ec2627355cce3e2fc2b44e59f5e64f4e6e35bf52ae",
+      "script_pubkey_hex": "a91493e54b6e72d5e2e6422e8f87a483cb7d726a6cd887",
+      "redeem_script_hex": "522103918ff5b398b3af0b5359e414fa0be2f7733935261a62267d6c3e7ede3379878d2103691dbda13759d9d326f182ec44ec2627355cce3e2fc2b44e59f5e64f4e6e35bf52ae",
+      "error_reason": "VerifyScriptError: scriptPubKey returned false",
+      "category": "negative",
+      "expected_valid": false,
+      "matches_mock": true
+    }
+  ]
+}

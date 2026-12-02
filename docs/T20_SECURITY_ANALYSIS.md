@@ -11,9 +11,15 @@ Với P2SH, output cam kết với hash của toàn bộ redeem script. Trong b�
 | Tình huống | Lợi ích | Giới hạn |
 |---|---|---|
 | Ví cá nhân dùng P2PKH | Chủ ví có thể tự ký thanh toán bằng một khóa. Việc tạo và kiểm tra giao dịch chỉ cần một chữ ký. | Người có bản sao khóa bí mật cũng có thể ký. Nếu mất mọi bản sao, chủ ví mất khả năng chi tiêu. |
-| Quỹ chung do hai người quản lý bằng P2SH 2-of-2 | Khi mỗi người giữ riêng một khóa, một người không thể tự chuyển tiền. Lộ một khóa vẫn chưa đủ để chi tiêu. | Mọi khoản chi đều cần hai bên phối hợp. Một bên mất khóa hoặc từ chối ký sẽ làm khoản chi bị đình lại. Input phải mang hai chữ ký và redeem script, nên thường lớn hơn input P2PKH và tốn phí hơn ở cùng mức phí trên mỗi vbyte. |
+| Quỹ chung do hai người quản lý bằng P2SH 2-of-2 | Khi mỗi người giữ riêng một khóa, một người không thể tự chuyển tiền. Lộ một khóa vẫn chưa đủ để chi tiêu. | Nếu một bên tạm từ chối ký, hai bên vẫn có thể thực hiện khoản chi khi đạt đồng thuận. Nếu một khóa và mọi bản sao của nó bị mất vĩnh viễn, hai bên sẽ không thể tạo đủ chữ ký cho một giao dịch mới để chi tiêu output 2-of-2 này. |
 
-Bitcoin Script kiểm tra được quy tắc phê duyệt mà mỗi node có thể tự xác minh. Ví dụ, quỹ chung có thể yêu cầu hai chữ ký cho một khoản thanh toán. Việc xác nhận hàng đã giao vẫn cần người hoặc hệ thống bên ngoài. Nếu cả hai người cùng ký nhầm địa chỉ nhận, giao dịch vẫn có thể thỏa điều kiện 2-of-2.
+Về phí, input P2SH 2-of-2 trong bài lab mang hai chữ ký và redeem script, nên thường lớn hơn input P2PKH mang một chữ ký và một public key. Khi giữ nguyên các phần còn lại của giao dịch và cùng mức phí trên mỗi vbyte, phần kích thước tăng thêm làm tăng phí dự kiến. Đây là suy luận từ cấu trúc input. T12 đo kết quả xác minh script.
+
+## Bitcoin Script bảo đảm được điều gì?
+
+Với quỹ chung, mỗi node có thể tự kiểm tra hai chữ ký trên giao dịch theo đúng quy tắc đã cam kết lúc nhận tiền. Ưu điểm của quy tắc này là một người giữ khóa không thể tự ý chuyển tiền, và các node có thể xác minh điều đó độc lập.
+
+Giả sử cả hai người cùng duyệt một giao dịch ghi nhầm địa chỉ nhận. Hai chữ ký vẫn hợp lệ cho chính giao dịch đó, dù khoản chi đi sai mục đích. Tương tự, nếu quỹ chỉ thanh toán sau khi giao hàng, người ký phải kiểm tra bằng chứng giao hàng từ bên ngoài trước khi ký. Redeem script 2-of-2 chỉ ràng buộc việc chi tiền với hai chữ ký.
 
 ## Bài học từ thực nghiệm
 

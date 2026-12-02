@@ -2,7 +2,7 @@
 
 Dự án thực hành môn **Blockchain (2026)** – Khoa Kỹ thuật Tri thức: Xây dựng, ký, xác minh và phát tán giao dịch **P2PKH** (Task 1), **2-of-2 P2SH Multisignature** (Task 2) và thực nghiệm kiểm thử bảo mật Bitcoin Script (Task 3) trên mạng **Bitcoin Testnet**.
 
-> **Trạng thái hiện tại:** Đã hoàn thành **T01 (Project Initialization)** & **T02 (Interface & Contract Design)**. Các thành viên xem chi tiết hợp đồng giao tiếp và phân vùng file tại [`docs/ARCHITECTURE_AND_CONTRACTS.md`](docs/ARCHITECTURE_AND_CONTRACTS.md) *(Ngân sẽ hoàn thiện tài liệu README tổng thể ở `T19`)*.
+> **T06 – Application Entry Point:** CLI điều phối P2PKH, 2-of-2 P2SH Multisig và các kịch bản bảo mật qua contract T02. Chạy offline với `--mock`; khi không dùng mock, giao dịch chỉ được phát lên mạng khi truyền `--broadcast`.
 
 ---
 
@@ -15,7 +15,7 @@ python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 # macOS / Linux:
-# source .venv/bin/activate
+source .venv/bin/activate
 
 # 2. Cài đặt dependencies
 pip install -r requirements.txt
@@ -40,7 +40,34 @@ pytest
 
 ---
 
-## 3. Cấu trúc thư mục dự án (`<Code>`)
+## 3. Chạy ứng dụng (T06)
+
+Các lệnh sau chạy trên Testnet nếu `.env` để `USE_MOCK_SERVICES=false` (mặc định). Thêm `--mock` trước command để thử offline; mock không truy cập Testnet và không phát giao dịch thật.
+
+```bash
+# Xem lệnh và tùy chọn
+python -m src.cli.main --help
+
+# Kiểm tra mạng và wiring service
+python -m src.cli.main --check-env
+python -m src.cli.main --mock --check-env
+
+# Tạo ví, xem locking script để nhận testnet BTC từ faucet
+python -m src.cli.main p2pkh-keygen
+python -m src.cli.main multisig-gen
+python -m src.cli.main lock-info --script-type p2pkh --address <P2PKH_ADDRESS>
+python -m src.cli.main lock-info --script-type p2sh-multisig-2of2 --address <P2SH_ADDRESS>
+
+# Ký cục bộ; chỉ broadcast khi thêm --broadcast
+python -m src.cli.main p2pkh-spend --private-key-wif <WIF> --destination-address <ADDRESS> --amount-satoshis <SATOSHIS>
+python -m src.cli.main multisig-spend --private-key1-wif <WIF1> --private-key2-wif <WIF2> --redeem-script-hex <HEX> --destination-address <ADDRESS> --amount-satoshis <SATOSHIS>
+```
+
+Mọi số tiền CLI dùng đơn vị **satoshis**. Không commit WIF/private key vào source control; `--broadcast` chỉ dùng sau khi đã kiểm tra kỹ giao dịch và cấu hình đúng Testnet.
+
+---
+
+## 4. Cấu trúc thư mục dự án (`<Code>`)
 
 ```text
 Code/

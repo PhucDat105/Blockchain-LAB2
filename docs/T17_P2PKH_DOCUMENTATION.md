@@ -36,28 +36,28 @@ Quá trình đánh giá trên Stack diễn ra qua 7 bước từ đáy lên đ�
 
 Quy trình chi tiêu một UTXO P2PKH gồm 8 bước:
 
-1. Sinh cặp khóa Sender và Receiver trên Testnet, kiểm tra Private Key nằm trong khoảng `1 <= k < n` của `secp256k1`.
+1. Sinh cặp khóa Sender và Receiver trên Testnet, kiểm tra Private Key nằm trong khoảng `1 <= k < n` của đường cong `secp256k1`.
 2. Nạp tBTC4 vào địa chỉ Sender để tạo UTXO nguồn.
-3. Truy vấn UTXO khả dụng của Sender từ API Testnet4 và kiểm tra số tiền gửi đạt tối thiểu 546 satoshis (ngưỡng dust).
-4. Lặp ước tính phí (2 sat/vB) và chọn UTXO cho đến khi số lượng input không đổi.
+3. Truy vấn UTXO khả dụng của Sender trên mạng Testnet4 và kiểm tra số tiền gửi đạt tối thiểu 546 satoshis (ngưỡng dust).
+4. Tính lại phí giao dịch (2 sat/vB) và chọn UTXO cho đến khi số lượng input không đổi.
 5. Nếu tiền thừa >= 546 satoshis, tạo output trả về Sender; nếu < 546 satoshis, gộp phần dư này vào phí giao dịch để tránh tạo dust output.
 6. Dựng giao dịch, tính `SignatureHash` với cờ `SIGHASH_ALL` cho từng input và ký bằng Private Key tương ứng để tạo `scriptSig`.
-7. Chạy `VerifyScript` cục bộ với `script_pubkey_hex` của từng UTXO; nếu thất bại thì dừng trước khi phát tán.
-8. Serialize giao dịch sang raw hex, broadcast lên Testnet4 và chờ xác nhận trong block.
+7. Kiểm tra `scriptSig` vừa ký với `scriptPubKey` của từng UTXO nguồn trước khi phát tán.
+8. Chuyển giao dịch sang dạng raw hex, phát tán lên Testnet4 và chờ xác nhận trong block.
 
-## 4. Kết quả Kiểm thử và Thực nghiệm trên Bitcoin Testnet4
+## 4. Kết quả Kiểm chứng và Thực nghiệm trên Bitcoin Testnet4
 
-### 4.1 Kết quả Kiểm thử Đơn vị
+### 4.1 Kiểm chứng điều kiện hợp lệ và trường hợp biên
 
-Bộ kiểm thử đơn vị cho module P2PKH dùng `VerifyScript` của `python-bitcoinlib`, đạt 21/21 test cases:
+Trước khi phát tán giao dịch lên Testnet4, 21 kịch bản kiểm tra điều kiện giao thức P2PKH đều đạt:
 
-| Nhóm kiểm thử | Kịch bản kiểm chứng | Kết quả ghi nhận | Trạng thái |
+| Nhóm kiểm chứng | Kịch bản kiểm tra | Kết quả ghi nhận | Trạng thái |
 | :--- | :--- | :--- | :--- |
-| Sinh và nạp khóa WIF | Sinh khóa ngẫu nhiên và tất định 32 bytes; từ chối byte sai độ dài, chuỗi toàn 0, giá trị >= bậc đường cong `secp256k1`, và WIF của Mainnet | Sinh đúng địa chỉ Testnet tiền tố `m`/`n`; ném `InvalidKeyError` với các đầu vào không hợp lệ | Đạt |
-| Cấu trúc Script | Kiểm tra chuỗi opcode `OP_DUP OP_HASH160 <20B> OP_EQUALVERIFY OP_CHECKSIG` và cấu trúc `<sig> <pubKey>` | Đúng định dạng; từ chối địa chỉ P2SH tiền tố `2`, chữ ký rỗng và Public Key sai độ dài | Đạt |
-| Ký và xác minh đa input | Ký giao dịch gồm 2 input với 2 Private Key khác nhau; thử ký bằng khóa sai | `VerifyScript` chấp nhận giao dịch hợp lệ và từ chối chữ ký sai khóa | Đạt |
-| Biên Dust Threshold và hội tụ phí | Kiểm tra ngưỡng tiền thừa 545 và 546 satoshis; gom 3 UTXO trị giá 10,000 satoshis để kiểm tra vòng lặp hội tụ phí; chặn output đích nhỏ hơn 546 satoshis | Không tạo dust output; phí giao dịch tính đúng theo 3 input | Đạt |
-| Kiểm tra khớp `script_pubkey_hex` | Truyền UTXO mang `script_pubkey_hex` không khớp với WIF dùng để ký | `VerifyScript` phát hiện sai lệch và ném `ScriptVerificationError` | Đạt |
+| Khóa bí mật và định dạng WIF | Sinh khóa ngẫu nhiên và tất định 32 bytes; thử nạp khóa sai độ dài, toàn 0, >= bậc đường cong `secp256k1`, và WIF của Mainnet | Sinh đúng địa chỉ Testnet tiền tố `m`/`n`; từ chối các khóa sai miền hoặc sai mạng | Đạt |
+| Cấu trúc Script và loại địa chỉ | Kiểm tra cấu trúc `OP_DUP OP_HASH160 <20B> OP_EQUALVERIFY OP_CHECKSIG` và `<sig> <pubKey>`; thử với địa chỉ P2SH (`2...`), chữ ký rỗng, Public Key sai độ dài | Khớp đúng cấu trúc P2PKH; từ chối địa chỉ khác loại và dữ liệu mở khóa sai định dạng | Đạt |
+| Ký và xác minh đa input | Ký giao dịch có 2 input từ 2 Private Key khác nhau; thử ký bằng khóa sai | Chấp nhận giao dịch ký đúng khóa và từ chối chữ ký không khớp khóa | Đạt |
+| Ngưỡng Dust và hội tụ phí | Kiểm tra ngưỡng tiền thừa 545 và 546 satoshis; gom 3 UTXO trị giá 10,000 satoshis; thử gửi số tiền dưới 546 satoshis | Không tạo dust output; phí tính đúng theo tổng số input; chặn output đích dưới ngưỡng dust | Đạt |
+| Khớp khóa với UTXO nguồn | Thử ký chi tiêu một UTXO bằng Private Key không tương ứng với `scriptPubKey` của UTXO đó | Phát hiện sai lệch khi kiểm tra script và chặn giao dịch trước khi phát tán | Đạt |
 
 ### 4.2 Kết quả Thực nghiệm trên Mạng Bitcoin Testnet4
 
@@ -81,13 +81,13 @@ Hai giao dịch Lock và Spend được thực thi trên Bitcoin Testnet4 (BIP94
 | Block Explorer (Lock) | https://mempool.space/testnet4/tx/a76afc193e4c788a52ea8998bee00efc96aaed944d740d7b9e9ef7d8956f80de |
 | Block Explorer (Spend) | https://mempool.space/testnet4/tx/09234c8919f27b268b37e4e2d14ad6d10e6dd5206a14e0b7438919969e542d59 |
 
-## 5. Khó khăn, Hạn chế và Bài học Kinh nghiệm
+## 5. Ràng buộc Giao thức, Hạn chế và Bài học Kinh nghiệm
 
-### 5.1 Các vấn đề kỹ thuật đã giải quyết
+### 5.1 Các ràng buộc giao thức khi thực nghiệm trên Testnet4
 
-1. Chuyển đổi từ Testnet3 sang Testnet4: Mạng Testnet3 gặp bão block vượt mốc 5.39 triệu block và cạn faucet, trong khi các endpoint `/testnet/api` vẫn trỏ về Testnet3. Hệ thống đã đổi URL API và Block Explorer sang `mempool.space/testnet4` để tránh truy vấn nhầm mạng Testnet3.
-2. Thứ tự byte của TXID: Block Explorer hiển thị TXID theo chuẩn Big-Endian, còn cấu trúc `COutPoint` của Bitcoin dùng Little-Endian. Chuyển đổi nhất quán giữa hai chuẩn giúp giao dịch chi tiêu tham chiếu đúng UTXO nguồn.
-3. Kiểm tra biên khóa `secp256k1` và Dust Threshold: Hàm tạo khóa từ byte thô không tự từ chối scalar bằng 0 hoặc >= bậc đường cong, còn các nút mạng từ chối giao dịch có output dưới 546 satoshis. Service kiểm tra và chặn khóa ngoài miền `1 <= k < n`, đồng thời gộp tiền thừa dưới ngưỡng dust vào phí giao dịch.
+1. Lựa chọn mạng Testnet4 thay cho Testnet3: Mạng Testnet3 gặp bão block vượt mốc 5.39 triệu block và cạn faucet, trong khi nhiều API mặc định vẫn trỏ về Testnet3. Quá trình thực nghiệm sử dụng mạng Bitcoin Testnet4 (BIP94) và Block Explorer tương ứng (`mempool.space/testnet4`) để đảm bảo dữ liệu UTXO và giao dịch đồng nhất trên cùng một chuỗi.
+2. Thứ tự byte của TXID trong giao dịch Bitcoin: Block Explorer hiển thị TXID theo chuẩn Big-Endian, nhưng cấu trúc đầu vào giao dịch Bitcoin lưu tham chiếu TXID theo chuẩn Little-Endian (đảo ngược thứ tự từng byte). Đảm bảo đúng chiều byte giúp đầu vào chi tiêu tham chiếu đúng UTXO nguồn.
+3. Miền khóa `secp256k1` và ngưỡng Dust 546 satoshis: Theo đặc tả Bitcoin, Private Key chỉ hợp lệ trong khoảng `1 <= k < n` của đường cong `secp256k1`, đồng thời các nút mạng từ chối giao dịch có output nhỏ hơn 546 satoshis vì chi phí chi tiêu vượt quá giá trị của output đó. Khi tiền thừa nhỏ hơn 546 satoshis, phần dư này được gộp vào phí giao dịch thay vì tạo thêm output tiền thừa.
 
 ### 5.2 Hạn chế của P2PKH và Bài học rút ra
 

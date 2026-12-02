@@ -2,7 +2,7 @@
 
 Dự án thực hành môn **Blockchain (2026)** – Khoa Kỹ thuật Tri thức: Xây dựng, ký, xác minh và phát tán giao dịch **P2PKH** (Task 1), **2-of-2 P2SH Multisignature** (Task 2) và thực nghiệm kiểm thử bảo mật Bitcoin Script (Task 3) trên mạng **Bitcoin Testnet**.
 
-> **Trạng thái hiện tại:** Đã hoàn thành **T01 (Project Initialization)** & **T02 (Interface & Contract Design)**. Các thành viên xem chi tiết hợp đồng giao tiếp và phân vùng file tại [`docs/ARCHITECTURE_AND_CONTRACTS.md`](docs/ARCHITECTURE_AND_CONTRACTS.md) *(Ngân sẽ hoàn thiện tài liệu README tổng thể ở `T19`)*.
+> **T06 – Application Entry Point:** CLI điều phối P2PKH, 2-of-2 P2SH Multisig và các kịch bản bảo mật qua contract T02. Chạy offline với `--mock`; khi không dùng mock, giao dịch chỉ được phát lên mạng khi truyền `--broadcast`.
 
 ---
 
@@ -15,7 +15,7 @@ python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 # macOS / Linux:
-# source .venv/bin/activate
+source .venv/bin/activate
 
 # 2. Cài đặt dependencies
 pip install -r requirements.txt
@@ -38,7 +38,6 @@ python -m src.cli.main --mock --check-env
 pytest
 ```
 
----
 
 ## 3. Cấu trúc thư mục dự án (`<Code>`)
 

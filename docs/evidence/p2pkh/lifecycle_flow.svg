@@ -55,7 +55,7 @@
 
   <!-- Merge to Sign -->
   <path d="M 156 212 L 156 382 L 248 382" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-  <path d="M 441 332 L 441 356 L 385 356 L 385 382 L 248 382" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <path d="M 441 332 L 441 342 L 156 342" fill="none" stroke="#475569" stroke-width="1.5"/>
 
   <!-- Row 3: Sign -> VerifyScript -> Broadcast -> Confirmed -->
   <rect x="250" y="352" width="240" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>

@@ -16,7 +16,7 @@ Cơ chế này giải quyết hai bài toán kỹ thuật:
 Một đầu vào chi tiêu UTXO dạng P2PKH bao gồm hai thành phần kịch bản nối tiếp nhau khi máy ảo Bitcoin đánh giá:
 
 - Locking Script (`scriptPubKey`, 25 bytes): `OP_DUP OP_HASH160 <pubKeyHash> OP_EQUALVERIFY OP_CHECKSIG`
-- Unlocking Script (`scriptSig`, 107 bytes): `<signature_DER + SIGHASH_ALL> <publicKey>`
+- Unlocking Script (`scriptSig`, 106–108 bytes; 107 bytes trong giao dịch thực nghiệm): `<signature_DER + SIGHASH_ALL> <publicKey>`
 
 ![P2PKH Script Stack Execution](evidence/p2pkh/stack_execution.svg)
 
@@ -82,6 +82,7 @@ Cả hai giao dịch Lock và Spend đều được thực thi thực tế trên
 | Phương trình cân bằng UTXO | 252,685 = 100,000 + 152,233 + 452 satoshis |
 | Block Explorer (Lock) | https://mempool.space/testnet4/tx/a76afc193e4c788a52ea8998bee00efc96aaed944d740d7b9e9ef7d8956f80de |
 | Block Explorer (Spend) | https://mempool.space/testnet4/tx/09234c8919f27b268b37e4e2d14ad6d10e6dd5206a14e0b7438919969e542d59 |
+| Tệp bằng chứng & Sơ đồ | [`testnet4_evidence.json`](evidence/p2pkh/testnet4_evidence.json), [`diagrams.html`](evidence/p2pkh/diagrams.html) |
 
 ## 5. Khó khăn, Hạn chế và Bài học Kinh nghiệm
 

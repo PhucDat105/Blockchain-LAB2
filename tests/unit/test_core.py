@@ -471,3 +471,86 @@ def test_broadcast_tx_success_failover_and_consensus_rejection(
     with pytest.raises(TransactionBuildError):
         broadcast_tx("deadbeef")
     assert mock_http_session.post.call_count == 0
+
+
+# =============================================================================
+# 6. Kiểm thử Chuyển đổi & Đồng bộ Mạng Testnet3 vs Testnet4 (BIP 94)
+# =============================================================================
+
+
+def test_testnet4_chain_params_and_preset_synchronization(monkeypatch: pytest.MonkeyPatch) -> None:
+    import bitcoin
+    from src.config import TestNet4Params, init_bitcoin_network
+    from src.exceptions import ConfigurationError
+
+    # 1. Nạp tham số BIP 94 Testnet4
+    assert init_bitcoin_network("testnet4") == "testnet4"
+    assert isinstance(bitcoin.params, TestNet4Params)
+    assert bitcoin.params.DEFAULT_PORT == 48333
+    assert bitcoin.params.RPC_PORT == 48332
+    assert bitcoin.params.MESSAGE_START == b"\x1c\x16\x3f\x28"
+    assert bitcoin.params.BASE58_PREFIXES == {
+        "PUBKEY_ADDR": 111,
+        "SCRIPT_ADDR": 196,
+        "SECRET_KEY": 239,
+    }
+
+    # 2. Chỉ cần đổi BITCOIN_NETWORK=testnet4, toàn bộ API & Explorer tự đồng bộ sang /testnet4/
+    monkeypatch.setenv("BITCOIN_NETWORK", "testnet4")
+    monkeypatch.delenv("TESTNET_API_BASE_URL", raising=False)
+    monkeypatch.delenv("TESTNET_API_FALLBACK_URL", raising=False)
+    monkeypatch.delenv("TESTNET_EXPLORER_TX_PREFIX", raising=False)
+
+    cfg_t4 = AppConfig.from_env()
+    assert cfg_t4.network == "testnet4"
+    assert cfg_t4.testnet_api_base_url == "https://mempool.space/testnet4/api"
+    assert cfg_t4.testnet_api_fallback_url == ""
+    assert cfg_t4.build_explorer_tx_url("1234") == "https://mempool.space/testnet4/tx/1234"
+
+    # 3. Chặn lỗi cấu hình lệch mạng (BITCOIN_NETWORK=testnet4 nhưng trỏ nhầm endpoint Testnet3)
+    monkeypatch.setenv("TESTNET_API_BASE_URL", "https://mempool.space/testnet/api")
+    with pytest.raises(ConfigurationError, match="lệch mạng"):
+        AppConfig.from_env()
+
+    monkeypatch.setenv("BITCOIN_NETWORK", "testnet3")
+    monkeypatch.setenv("TESTNET_API_BASE_URL", "https://mempool.space/testnet4/api")
+    with pytest.raises(ConfigurationError, match="lệch mạng"):
+        AppConfig.from_env()
+
+    # Khôi phục tham số mặc định cho các test khác
+    init_bitcoin_network("testnet")
+    assert bitcoin.params.DEFAULT_PORT == 18333
+
+
+def test_bitcoin_core_service_routes_to_testnet4_without_testnet3_fallback(
+    mock_http_session: MagicMock,
+    sample_addresses: dict[str, Any],
+) -> None:
+    cfg_t4 = AppConfig.for_network("testnet4")
+    svc_t4 = BitcoinCoreService(config=cfg_t4, session=mock_http_session)
+
+    # Chặn địa chỉ Mainnet trên Testnet4
+    with pytest.raises(InvalidAddressError):
+        svc_t4.create_txout(10_000, "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4")
+
+    # Fetch UTXO gọi đúng /testnet4/api
+    mock_http_session.get.return_value = _make_response(
+        200,
+        json_data=[{"txid": "ab" * 32, "vout": 0, "value": 20_000, "status": {"confirmed": True}}],
+    )
+    utxos = svc_t4.fetch_utxos(sample_addresses["p2pkh"])
+    assert len(utxos) == 1
+    called_get_url = mock_http_session.get.call_args[0][0]
+    assert called_get_url.startswith("https://mempool.space/testnet4/api/address/")
+
+    # Broadcast gọi đúng /testnet4/api/tx và trả explorer /testnet4/tx/<txid>
+    tx = CMutableTransaction(
+        [svc_t4.create_txin("ab" * 32, 0)],
+        [svc_t4.create_txout(10_000, sample_addresses["p2pkh"])],
+    )
+    expected_txid = b2lx(tx.GetTxid())
+    mock_http_session.post.return_value = _make_response(200, text=expected_txid)
+    res = svc_t4.broadcast_tx(tx)
+    assert res.provider == "MempoolTestnet4API"
+    assert res.explorer_url == f"https://mempool.space/testnet4/tx/{expected_txid}"
+

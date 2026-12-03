@@ -77,8 +77,8 @@
   <text x="894" y="381" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Reject TX</text>
   <text x="894" y="398" text-anchor="middle" font-size="10.5" fill="#b91c1c">Invalid Script</text>
 
-  <!-- Broadcast -->
+  <!-- Broadcast & Confirm -->
   <rect x="460" y="456" width="480" height="72" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="700" y="484" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">8. Broadcast to Bitcoin Testnet4</text>
-  <text x="700" y="504" text-anchor="middle" font-size="11.2" fill="#166534">Accepted by MempoolTestnetAPI (Fee: 750 sats, 335 vbytes, ~2.24 sat/vB)</text>
+  <text x="700" y="484" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">8. Broadcast &amp; Block Confirmation</text>
+  <text x="700" y="504" text-anchor="middle" font-size="11.2" fill="#166534">Confirmed on Bitcoin Testnet4 at Block 164,451 (Fee: 750 sats, 335 vbytes)</text>
 </svg>

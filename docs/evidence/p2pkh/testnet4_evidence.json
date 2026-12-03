@@ -1,0 +1,59 @@
+{
+  "network": "testnet4",
+  "sender_address": "n3f5LjQ6y1Sykaj8KaU1LDfPp9jpZpzuc3",
+  "sender_public_key_hex": "03f0746891a970684b28578bc6d1b19c4ebd42097b014edcff1e76c4c7680f7d8a",
+  "receiver_address": "n2E54yXeJu6KYWVGg19vKff7RZ97FNwnR7",
+  "lock_txid": "a76afc193e4c788a52ea8998bee00efc96aaed944d740d7b9e9ef7d8956f80de",
+  "lock_explorer_url": "https://mempool.space/testnet4/tx/a76afc193e4c788a52ea8998bee00efc96aaed944d740d7b9e9ef7d8956f80de",
+  "signed_transaction": {
+    "txid": "09234c8919f27b268b37e4e2d14ad6d10e6dd5206a14e0b7438919969e542d59",
+    "raw_tx_hex": "0100000001de806f95d8f79e9e7b0d744d94edaa96fc0ee0be9889ea528a784c3e19fc6aa7000000006b4830450221009c6d457255e5c6772a703478ce084aaf885ad267567e6462368410d3c2a132ff022014cecd78f4388355ee7097843c9563aef9c8b49d56811fae814d3cdc98ec2c61012103f0746891a970684b28578bc6d1b19c4ebd42097b014edcff1e76c4c7680f7d8affffffff02a0860100000000001976a914e32939a594771e72a4ad2b7d2367cd764f2f82d288aca9520200000000001976a914f2dbfa0e74ca6a1f09e6cb3d35de1f55e8d7ea7c88ac00000000",
+    "script_type": "P2PKH",
+    "inputs": [
+      {
+        "txid": "a76afc193e4c788a52ea8998bee00efc96aaed944d740d7b9e9ef7d8956f80de",
+        "vout": 0,
+        "value_satoshis": 252685,
+        "script_pubkey_hex": "76a914f2dbfa0e74ca6a1f09e6cb3d35de1f55e8d7ea7c88ac",
+        "sequence": 4294967295
+      }
+    ],
+    "outputs": [
+      {
+        "destination_address": "n2E54yXeJu6KYWVGg19vKff7RZ97FNwnR7",
+        "amount_satoshis": 100000,
+        "is_change": false
+      },
+      {
+        "destination_address": "n3f5LjQ6y1Sykaj8KaU1LDfPp9jpZpzuc3",
+        "amount_satoshis": 152233,
+        "is_change": true
+      }
+    ],
+    "fee_satoshis": 452,
+    "vsize_bytes": 226,
+    "unlocking_scripts_hex": [
+      "4830450221009c6d457255e5c6772a703478ce084aaf885ad267567e6462368410d3c2a132ff022014cecd78f4388355ee7097843c9563aef9c8b49d56811fae814d3cdc98ec2c61012103f0746891a970684b28578bc6d1b19c4ebd42097b014edcff1e76c4c7680f7d8a"
+    ]
+  },
+  "broadcast_result": {
+    "txid": "09234c8919f27b268b37e4e2d14ad6d10e6dd5206a14e0b7438919969e542d59",
+    "success": true,
+    "explorer_url": "https://mempool.space/testnet4/tx/09234c8919f27b268b37e4e2d14ad6d10e6dd5206a14e0b7438919969e542d59",
+    "provider": "MempoolTestnetAPI",
+    "message": "Broadcast giao dịch lên mạng Bitcoin Testnet thành công.",
+    "is_mock": false
+  },
+  "lock_status": {
+    "confirmed": true,
+    "block_height": 164355,
+    "block_hash": "0000000000000001e190f4eb0e607a2b3dcf0c0dcb47d8a2b0226054bbec7287",
+    "block_time": 1796191899
+  },
+  "spend_status": {
+    "confirmed": true,
+    "block_height": 164355,
+    "block_hash": "0000000000000001e190f4eb0e607a2b3dcf0c0dcb47d8a2b0226054bbec7287",
+    "block_time": 1796191899
+  }
+}

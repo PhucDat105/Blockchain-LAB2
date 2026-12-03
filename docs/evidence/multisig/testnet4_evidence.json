@@ -1,0 +1,59 @@
+{
+  "network": "testnet4",
+  "p2sh_address": "2N73L8xq9UEa2wHrztDbTTXqt95ParZFJz5",
+  "public_key1_hex": "026da8af7182d93eaa366f0f85faff77b26ee97737c33a96baaf5209cc08c2dbb8",
+  "public_key2_hex": "025ea92657f27ae8a453c754888b6dab662d23b0f470b4cabf996db5e7cc31aa25",
+  "redeem_script_hex": "5221026da8af7182d93eaa366f0f85faff77b26ee97737c33a96baaf5209cc08c2dbb821025ea92657f27ae8a453c754888b6dab662d23b0f470b4cabf996db5e7cc31aa2552ae",
+  "locking_script_hex": "a9149751e7244489945322858772dbbf3f0faca7d2b487",
+  "receiver_address": "mnPG9MMDUiECewLRh1VhvAgcF3x5nQd1cX",
+  "lock_txid": "970e0b7fb693f2163af680760c77300738b09f2113abe7f9e63e89bb998b331d",
+  "lock_vout": 1,
+  "lock_value_satoshis": 318848,
+  "lock_explorer_url": "https://mempool.space/testnet4/tx/970e0b7fb693f2163af680760c77300738b09f2113abe7f9e63e89bb998b331d",
+  "signed_transaction": {
+    "txid": "6c683b7916804b5d00bca1cb86cd4bf1dce1e7b6e7dfcc9411a704170453d0ba",
+    "raw_tx_hex": "01000000011d338b99bb893ee6f9e7ab13219fb0380730770c7680f63a16f293b67f0b0e9701000000da00473044022049bebdc60e954b7a3983987a7bde7c0f888d52954eb01cfb27eee9b5aeb1687c02202816d52c442dc8525af95aa5fb7cc4274485ecbcb11a6922454ba8a9a80fdfb501483045022100831e7aba9bdcf752695bc383c7f556f9ed72e19e9118e3b7d6f05b095bb5784402200412ce764b20c125360a6beee91b86a777ddc8a68adac50661ea2e082aefbdff01475221026da8af7182d93eaa366f0f85faff77b26ee97737c33a96baaf5209cc08c2dbb821025ea92657f27ae8a453c754888b6dab662d23b0f470b4cabf996db5e7cc31aa2552aeffffffff02a0860100000000001976a9144b5474041b80bdb68400c939cf3d8a11b5698f1a88acf25303000000000017a9149751e7244489945322858772dbbf3f0faca7d2b48700000000",
+    "script_type": "P2SH_MULTISIG_2OF2",
+    "inputs": [
+      {
+        "txid": "970e0b7fb693f2163af680760c77300738b09f2113abe7f9e63e89bb998b331d",
+        "vout": 1,
+        "value_satoshis": 318848,
+        "script_pubkey_hex": "a9149751e7244489945322858772dbbf3f0faca7d2b487",
+        "sequence": 4294967295
+      }
+    ],
+    "outputs": [
+      {
+        "destination_address": "mnPG9MMDUiECewLRh1VhvAgcF3x5nQd1cX",
+        "amount_satoshis": 100000,
+        "is_change": false
+      },
+      {
+        "destination_address": "2N73L8xq9UEa2wHrztDbTTXqt95ParZFJz5",
+        "amount_satoshis": 218098,
+        "is_change": true
+      }
+    ],
+    "fee_satoshis": 750,
+    "vsize_bytes": 335,
+    "unlocking_scripts_hex": [
+      "00473044022049bebdc60e954b7a3983987a7bde7c0f888d52954eb01cfb27eee9b5aeb1687c02202816d52c442dc8525af95aa5fb7cc4274485ecbcb11a6922454ba8a9a80fdfb501483045022100831e7aba9bdcf752695bc383c7f556f9ed72e19e9118e3b7d6f05b095bb5784402200412ce764b20c125360a6beee91b86a777ddc8a68adac50661ea2e082aefbdff01475221026da8af7182d93eaa366f0f85faff77b26ee97737c33a96baaf5209cc08c2dbb821025ea92657f27ae8a453c754888b6dab662d23b0f470b4cabf996db5e7cc31aa2552ae"
+    ]
+  },
+  "broadcast_result": {
+    "txid": "6c683b7916804b5d00bca1cb86cd4bf1dce1e7b6e7dfcc9411a704170453d0ba",
+    "success": true,
+    "explorer_url": "https://mempool.space/testnet4/tx/6c683b7916804b5d00bca1cb86cd4bf1dce1e7b6e7dfcc9411a704170453d0ba",
+    "provider": "MempoolTestnetAPI",
+    "message": "Broadcast giao d\u1ecbch l\u00ean m\u1ea1ng Bitcoin Testnet th\u00e0nh c\u00f4ng.",
+    "is_mock": false
+  },
+  "lock_status": {
+    "confirmed": false
+  },
+  "spend_status": {
+    "confirmed": false
+  },
+  "captured_at_utc": "2026-12-02T16:34:15.822085+00:00"
+}

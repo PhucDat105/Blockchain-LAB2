@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1160" height="660" fill="#ffffff"/>
+  <text x="580" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2-of-2 P2SH Multisig Two-Phase Stack Execution (BIP-16 &amp; BIP-147)</text>
+  <text x="580" y="56" text-anchor="middle" font-size="12" fill="#475569">scriptSig: OP_0 &lt;sig1&gt; &lt;sig2&gt; &lt;redeemScript&gt;  |  scriptPubKey: OP_HASH160 &lt;scriptHash&gt; OP_EQUAL</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Phase 1 Header -->
+  <rect x="20" y="72" width="1120" height="28" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="580" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">PHASE 1: Verify Redeem Script Hash Commitment (scriptSig + scriptPubKey)</text>
+
+  <!-- P1 Step 1 -->
+  <rect x="20" y="108" width="210" height="232" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="125" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">1. Push scriptSig</text>
+  <text x="125" y="144" text-anchor="middle" font-size="11" fill="#64748b">4 stack items</text>
+  <rect x="34" y="158" width="182" height="36" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="125" y="181" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">&lt;redeemScript (71B)&gt;</text>
+  <rect x="34" y="202" width="182" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="125" y="225" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="34" y="246" width="182" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="125" y="269" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="34" y="290" width="182" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="125" y="313" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <line x1="232" y1="224" x2="246" y2="224" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- P1 Step 2 -->
+  <rect x="248" y="108" width="210" height="232" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="353" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">2. OP_HASH160</text>
+  <text x="353" y="144" text-anchor="middle" font-size="11" fill="#64748b">scriptPubKey</text>
+  <rect x="262" y="158" width="182" height="36" rx="5" fill="#fae8ff" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="353" y="181" text-anchor="middle" font-size="11.5" font-weight="600" fill="#701a75">calcHash (20B)</text>
+  <rect x="262" y="202" width="182" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="353" y="225" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="262" y="246" width="182" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="353" y="269" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="262" y="290" width="182" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="353" y="313" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <line x1="460" y1="224" x2="474" y2="224" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- P1 Step 3 -->
+  <rect x="476" y="108" width="210" height="232" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">3. Push &lt;scriptHash&gt;</text>
+  <text x="581" y="144" text-anchor="middle" font-size="11" fill="#64748b">scriptPubKey</text>
+  <rect x="490" y="152" width="182" height="30" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="581" y="172" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">&lt;scriptHash (20B)&gt;</text>
+  <rect x="490" y="188" width="182" height="30" rx="5" fill="#fae8ff" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="581" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#701a75">calcHash (20B)</text>
+  <rect x="490" y="224" width="182" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="581" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="490" y="260" width="182" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="581" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="490" y="296" width="182" height="30" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="581" y="316" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <line x1="688" y1="224" x2="702" y2="224" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- P1 Step 4 -->
+  <rect x="704" y="108" width="210" height="232" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="809" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">4. OP_EQUAL</text>
+  <text x="809" y="144" text-anchor="middle" font-size="11" fill="#64748b">Hash commitment check</text>
+  <rect x="718" y="158" width="182" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="809" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">TRUE (Hashes match)</text>
+  <rect x="718" y="202" width="182" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="809" y="225" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="718" y="246" width="182" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="809" y="269" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="718" y="290" width="182" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="809" y="313" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <line x1="916" y1="224" x2="930" y2="224" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- P1 Step 5 -->
+  <rect x="932" y="108" width="208" height="232" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1036" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">5. Phase 1 Passed</text>
+  <text x="1036" y="144" text-anchor="middle" font-size="11" fill="#15803d">Restore stack for Phase 2</text>
+  <rect x="946" y="202" width="180" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1036" y="225" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="946" y="246" width="180" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1036" y="269" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="946" y="290" width="180" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="1036" y="313" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <!-- Phase 2 Header -->
+  <rect x="20" y="356" width="1120" height="28" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1"/>
+  <text x="580" y="375" text-anchor="middle" font-size="13" font-weight="700" fill="#854d0e">PHASE 2: Deserialize &amp; Execute Redeem Script (OP_2 &lt;pub1&gt; &lt;pub2&gt; OP_2 OP_CHECKMULTISIG)</text>
+
+  <!-- P2 Step 6 -->
+  <rect x="20" y="392" width="210" height="248" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="125" y="412" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">6. OP_2 (M = 2)</text>
+  <text x="125" y="428" text-anchor="middle" font-size="11" fill="#64748b">Required signatures</text>
+  <rect x="34" y="476" width="182" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="125" y="498" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">2 (OP_2)</text>
+  <rect x="34" y="516" width="182" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="125" y="538" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="34" y="556" width="182" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="125" y="578" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="34" y="596" width="182" height="34" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="125" y="618" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <line x1="232" y1="516" x2="246" y2="516" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- P2 Step 7 -->
+  <rect x="248" y="392" width="210" height="248" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="353" y="412" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">7. Push pub1, pub2</text>
+  <text x="353" y="428" text-anchor="middle" font-size="11" fill="#64748b">Compressed 33B keys</text>
+  <rect x="262" y="438" width="182" height="28" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="353" y="457" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">&lt;pub2 (33B)&gt;</text>
+  <rect x="262" y="471" width="182" height="28" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="353" y="490" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">&lt;pub1 (33B)&gt;</text>
+  <rect x="262" y="504" width="182" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="353" y="523" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">2 (OP_2)</text>
+  <rect x="262" y="537" width="182" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="353" y="556" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="262" y="570" width="182" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="353" y="589" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="262" y="603" width="182" height="28" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="353" y="622" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <line x1="460" y1="516" x2="474" y2="516" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- P2 Step 8 -->
+  <rect x="476" y="392" width="210" height="248" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="412" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">8. OP_2 (N = 2)</text>
+  <text x="581" y="428" text-anchor="middle" font-size="11" fill="#64748b">Total public keys</text>
+  <rect x="490" y="436" width="182" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="581" y="452" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">2 (OP_2: N)</text>
+  <rect x="490" y="464" width="182" height="24" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="581" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3730a3">&lt;pub2&gt;</text>
+  <rect x="490" y="492" width="182" height="24" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="581" y="508" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3730a3">&lt;pub1&gt;</text>
+  <rect x="490" y="520" width="182" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="581" y="536" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">2 (OP_2: M)</text>
+  <rect x="490" y="548" width="182" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="581" y="564" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">&lt;sig2&gt;</text>
+  <rect x="490" y="576" width="182" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="581" y="592" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">&lt;sig1&gt;</text>
+  <rect x="490" y="604" width="182" height="24" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="581" y="620" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">OP_0 (NULLDUMMY)</text>
+
+  <line x1="688" y1="516" x2="702" y2="516" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- P2 Step 9 -->
+  <rect x="704" y="392" width="436" height="248" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="922" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">9. OP_CHECKMULTISIG</text>
+  <text x="922" y="436" text-anchor="middle" font-size="11.5" fill="#334155">1) Pops N=2 pubkeys (&lt;pub2&gt;, &lt;pub1&gt;) and M=2 signatures (&lt;sig2&gt;, &lt;sig1&gt;)</text>
+  <text x="922" y="456" text-anchor="middle" font-size="11.5" fill="#334155">2) Pops 1 extra dummy element OP_0 (off-by-one bug, BIP-147 NULLDUMMY)</text>
+  <text x="922" y="476" text-anchor="middle" font-size="11.5" fill="#334155">3) Verifies sig1 against pub1 &amp; sig2 against pub2 using SignatureHash(redeemScript)</text>
+  <rect x="792" y="512" width="260" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="922" y="547" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">TRUE (TX Valid &amp; Unlocked)</text>
+  <text x="922" y="604" text-anchor="middle" font-size="11" fill="#475569">Fails if OP_0 omitted, order swapped (sig2, sig1), &lt;2 sigs, or hash mismatch</text>
+</svg>

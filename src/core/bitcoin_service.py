@@ -86,28 +86,32 @@ class BitcoinCoreService(ICoreBitcoinService):
 
     def _get_api_providers(self) -> list[tuple[str, str]]:
         """Danh sách các REST API endpoints theo thứ tự ưu tiên (Primary -> Fallback)."""
+        is_t4 = self.config.network == "testnet4"
+        primary_label = "MempoolTestnet4API" if is_t4 else "MempoolTestnetAPI"
+        fallback_label = "FallbackTestnet4API" if is_t4 else "BlockstreamTestnetAPI"
+
         providers: list[tuple[str, str]] = []
         if self.config.testnet_api_base_url:
-            providers.append(("MempoolTestnetAPI", self.config.testnet_api_base_url.rstrip("/")))
+            providers.append((primary_label, self.config.testnet_api_base_url.rstrip("/")))
         if (
             self.config.testnet_api_fallback_url
             and self.config.testnet_api_fallback_url.rstrip("/")
             != self.config.testnet_api_base_url.rstrip("/")
         ):
-            providers.append(("BlockstreamTestnetAPI", self.config.testnet_api_fallback_url.rstrip("/")))
+            providers.append((fallback_label, self.config.testnet_api_fallback_url.rstrip("/")))
         if not providers:
             raise NetworkBroadcastError("Chưa cấu hình bất kỳ Testnet REST API URL nào trong AppConfig.")
         return providers
 
     def _validate_address(self, address: str) -> CBitcoinAddress:
-        """Kiểm tra định dạng và phiên bản mạng (Testnet) của địa chỉ Bitcoin."""
+        """Kiểm tra định dạng và phiên bản mạng (Testnet3 / Testnet4) của địa chỉ Bitcoin."""
         if not isinstance(address, str) or not address.strip():
             raise InvalidAddressError("Địa chỉ Bitcoin không được để trống.")
         cleaned = address.strip()
-        # Chặn sớm tiền tố Bech32 của Mainnet nếu đang cấu hình Testnet
-        if self.config.network == "testnet" and cleaned.lower().startswith("bc1"):
+        # Chặn sớm tiền tố Bech32 của Mainnet nếu đang cấu hình trên các mạng thử nghiệm
+        if self.config.is_testnet_like and cleaned.lower().startswith("bc1"):
             raise InvalidAddressError(
-                f"Địa chỉ '{cleaned}' thuộc Bitcoin Mainnet, không hợp lệ trên mạng Testnet."
+                f"Địa chỉ '{cleaned}' thuộc Bitcoin Mainnet, không hợp lệ trên mạng {self.config.network}."
             )
         try:
             return CBitcoinAddress(cleaned)

@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/chung/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/chung/Desktop/Blockchain-LAB2
+configfile: pyproject.toml
+collecting ... collected 23 items
+
+tests/test_contracts_and_mocks.py::test_testnet_configuration_and_validation PASSED [  4%]
+tests/test_contracts_and_mocks.py::test_service_container_implements_all_interfaces PASSED [  8%]
+tests/test_contracts_and_mocks.py::test_mock_core_utxo_selection_and_insufficient_funds PASSED [ 13%]
+tests/test_contracts_and_mocks.py::test_mock_p2pkh_end_to_end_and_script_verification PASSED [ 17%]
+tests/test_contracts_and_mocks.py::test_mock_multisig_2of2_end_to_end_and_script_verification PASSED [ 21%]
+tests/test_contracts_and_mocks.py::test_mock_security_scenarios_all_rejected PASSED [ 26%]
+tests/security/test_security.py::test_valid_p2pkh_control_accepted PASSED [ 30%]
+tests/security/test_security.py::test_valid_multisig_control_accepted PASSED [ 34%]
+tests/security/test_security.py::test_wrong_signature_p2pkh_rejected PASSED [ 39%]
+tests/security/test_security.py::test_invalid_pubkey_p2pkh_rejected PASSED [ 43%]
+tests/security/test_security.py::test_missing_signature_multisig_rejected PASSED [ 47%]
+tests/security/test_security.py::test_mismatched_redeem_script_rejected PASSED [ 52%]
+tests/security/test_security.py::test_run_all_scenarios_returns_exact_four_cases PASSED [ 56%]
+tests/security/test_security.py::test_security_scenario_service_default_instantiation PASSED [ 60%]
+tests/security/test_security.py::test_integrated_scenario[verify_valid_p2pkh_control-valid_p2pkh_control-None-False] PASSED [ 65%]
+tests/security/test_security.py::test_integrated_scenario[verify_valid_multisig_control-valid_multisig_2of2_control-None-True] PASSED [ 69%]
+tests/security/test_security.py::test_integrated_scenario[test_wrong_signature_p2pkh-wrong_signature_p2pkh-VerifyScriptError-False] PASSED [ 73%]
+tests/security/test_security.py::test_integrated_scenario[test_invalid_pubkey_p2pkh-invalid_pubkey_p2pkh-VerifyOpFailedError-False] PASSED [ 78%]
+tests/security/test_security.py::test_integrated_scenario[test_missing_signature_multisig-missing_signature_multisig-ArgumentsInvalidError-True] PASSED [ 82%]
+tests/security/test_security.py::test_integrated_scenario[test_mismatched_redeem_script-mismatched_redeem_script-VerifyScriptError-True] PASSED [ 86%]
+tests/security/test_security.py::test_p2pkh_service_security_variants PASSED [ 91%]
+tests/security/test_security.py::test_multisig_service_security_variants PASSED [ 95%]
+tests/security/test_security.py::test_cli_security_audit_modes PASSED    [100%]
+
+============================== 23 passed in 0.14s ==============================

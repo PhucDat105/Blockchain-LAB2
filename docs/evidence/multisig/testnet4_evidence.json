@@ -50,10 +50,16 @@
     "is_mock": false
   },
   "lock_status": {
-    "confirmed": false
+    "confirmed": true,
+    "block_height": 164451,
+    "block_hash": "000000000000000095088054b3b87a2662dec546afdcf889793fc162893a5988",
+    "block_time": 1796233683
   },
   "spend_status": {
-    "confirmed": false
+    "confirmed": true,
+    "block_height": 164451,
+    "block_hash": "000000000000000095088054b3b87a2662dec546afdcf889793fc162893a5988",
+    "block_time": 1796233683
   },
-  "captured_at_utc": "2026-12-02T16:34:15.822085+00:00"
+  "captured_at_utc": "2026-12-03T15:27:00+00:00"
 }

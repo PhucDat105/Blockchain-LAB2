@@ -123,12 +123,12 @@ Bộ kiểm thử đơn vị (17 test cases) cho module Multisig đã được t
 
 ### 4.2 Kết quả Thực nghiệm trên Mạng Bitcoin Testnet4 (`T14`)
 
-Hai giao dịch Lock (nạp từ Testnet4 faucet) và Spend (chi tiêu từ địa chỉ 2-of-2 P2SH bằng 2 chữ ký hợp lệ) được thực thi trực tiếp trên mạng **Bitcoin Testnet4 (BIP-94)** ngày 02/12/2026:
+Hai giao dịch Lock (nạp từ Testnet4 faucet) và Spend (chi tiêu từ địa chỉ 2-of-2 P2SH bằng 2 chữ ký hợp lệ) được thực thi trực tiếp trên mạng **Bitcoin Testnet4 (BIP-94)** ngày 02/12/2026 và đã được xác nhận trong **Block 164,451**:
 
 | Hạng mục thực nghiệm | Giá trị ghi nhận thực tế |
 | :--- | :--- |
 | **Mạng thực nghiệm** | Bitcoin Testnet4 (BIP-94) |
-| **Trạng thái ghi nhận trên mạng** | Đã phát tán & chấp nhận vào Mempool Testnet4 qua `MempoolTestnetAPI` (`is_mock = false`, `confirmed = false` tại thời điểm thu thập `2026-12-02T16:34:15Z`, chờ xác nhận block) |
+| **Trạng thái xác nhận trên mạng** | **Confirmed tại Block 164,451** (`000000000000000095088054b3b87a2662dec546afdcf889793fc162893a5988`, `block_time = 1796233683`, phát tán qua `MempoolTestnetAPI`, `is_mock = false`) |
 | **Địa chỉ P2SH 2-of-2 Multisig** | `2N73L8xq9UEa2wHrztDbTTXqt95ParZFJz5` |
 | **Public Key 1 (33 bytes)** | `026da8af7182d93eaa366f0f85faff77b26ee97737c33a96baaf5209cc08c2dbb8` |
 | **Public Key 2 (33 bytes)** | `025ea92657f27ae8a453c754888b6dab662d23b0f470b4cabf996db5e7cc31aa25` |

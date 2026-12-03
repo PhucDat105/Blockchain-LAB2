@@ -2,9 +2,17 @@
 [T01 & T02] Cấu hình Pytest Fixtures dùng chung cho toàn bộ Unit Test, Security Test và E2E Test.
 """
 
+import os
+
 import pytest
 
-from src.config import AppConfig, init_bitcoin_network
+# Cố định môi trường mặc định của bộ Unit Test là `testnet` để không bị ảnh hưởng
+# khi thành viên đặt `BITCOIN_NETWORK=testnet4` trong file `.env` cá nhân lúc thực nghiệm.
+os.environ["BITCOIN_NETWORK"] = "testnet"
+for _env_key in ("TESTNET_API_BASE_URL", "TESTNET_API_FALLBACK_URL", "TESTNET_EXPLORER_TX_PREFIX"):
+    os.environ.pop(_env_key, None)
+
+from src.config import AppConfig, init_bitcoin_network  # noqa: E402
 
 init_bitcoin_network("testnet")
 

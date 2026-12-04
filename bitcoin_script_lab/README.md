@@ -1,7 +1,8 @@
-# Lab: Bitcoin Script (testnet) – P2PKH và Multisig 2-of-2
+# Lab: Bitcoin Script (Testnet4) – P2PKH và Multisig 2-of-2
 
 Thư viện: `python-bitcoinlib` (đề dùng `from bitcoin import *`, `bitcoin.wallet`).
-Mạng: **testnet** (đã gọi `SelectParams("testnet")` trong `common.py`).
+Mạng: **Bitcoin Testnet4 (BIP94)**, API mặc định `https://mempool.space/testnet4/api`.
+`SelectParams("testnet")` vẫn đúng vì Testnet4 dùng chung tiền tố địa chỉ (`m`/`n`, `2`) và WIF với testnet3.
 
 ## Cài đặt
 ```
@@ -10,7 +11,7 @@ pip install -r requirements.txt
 
 ## Kiểm thử offline (không cần mạng/faucet)
 ```
-python selftest.py          # 10 test: đúng + các trường hợp script bị từ chối
+python selftest.py          # 14 test: 10 ca script (đúng + bị từ chối) + 4 ca bộ dựng tx nhiều UTXO
 python stack_trace_demo.py  # in từng bước stack của P2PKH và P2SH multisig
 ```
 
@@ -32,12 +33,24 @@ python task2_multisig_spend.py --to <địa_chỉ_nhận> --broadcast
 ```
 
 ## Tùy chọn hữu ích
-- `--amount <sat>`: chỉ gửi một phần, tiền thừa quay về địa chỉ nguồn (mặc định gửi hết trừ phí).
+- `--amount <sat>`: chỉ gửi một phần, tiền thừa quay về địa chỉ nguồn (mặc định gửi hết mọi UTXO trừ phí).
+  Nếu một UTXO không đủ, code tự gộp nhiều UTXO (chọn lớn trước) và ký từng input.
 - `--txid --vout --value`: chỉ định UTXO thủ công (không cần gọi API khi dựng giao dịch).
-- `--fee-rate <sat/vB>`: tự đặt mức phí. `--min-conf 0`: chấp nhận UTXO chưa xác nhận.
-- Biến môi trường `ESPLORA_API`: đổi API (mặc định `https://blockstream.info/testnet/api`,
-  có thể dùng `https://mempool.space/testnet/api`).
-- Nếu không broadcast được qua script, dán raw hex vào trang "Broadcast transaction" của block explorer testnet.
+- `--fee-rate <sat/vB>`: tự đặt mức phí, giới hạn 1–500. `--min-conf 0`: chấp nhận UTXO chưa xác nhận.
+- Biến môi trường `ESPLORA_API`: đổi API. Code **từ chối** endpoint không phải Testnet4
+  (ví dụ `.../testnet/api` là testnet3); đặt `ALLOW_NON_TESTNET4=1` nếu cố ý dùng mạng khác.
+- Mặc định chỉ kết nối IPv4 (tránh treo trên mạng không có IPv6); đặt `USE_IPV6=1` để bật IPv6.
+- Lỗi mạng / 429 / 5xx được thử lại 3 lần.
+- Nếu không broadcast được qua script, dán raw hex vào trang "Broadcast transaction" của mempool.space/testnet4.
+
+## Windows
+`common.py` tự tìm `libcrypto*.dll` đi kèm Python khi `ctypes.util.find_library('ssl')` trả về `None`
+(lỗi `TypeError ... LoadLibrary` khi import `bitcoin.wallet`). Không cần cài OpenSSL riêng.
+
+## Dùng lại khóa cũ (báo cáo v02)
+```
+python make_wallets.py      # nhập ẩn 3 WIF, kiểm tra khớp địa chỉ rồi mới ghi task*_wallet.json
+```
 
 ## Cấu trúc
 | File | Vai trò |
@@ -46,6 +59,7 @@ python task2_multisig_spend.py --to <địa_chỉ_nhận> --broadcast
 | `task1_p2pkh_generate.py` / `task1_p2pkh_spend.py` | Task 1 |
 | `task2_multisig_generate.py` / `task2_multisig_spend.py` | Task 2 |
 | `selftest.py`, `stack_trace_demo.py` | Kiểm thử offline, minh họa stack |
+| `make_wallets.py` | Tạo file ví từ WIF cũ (nhập ẩn) |
 
 ## Lưu ý
 - `task*_wallet.json` chứa **private key (WIF)** – chỉ dùng cho testnet, đừng nộp kèm/commit.

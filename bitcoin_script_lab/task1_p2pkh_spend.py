@@ -16,7 +16,7 @@ import argparse
 import common
 from common import (
     CBitcoinSecret, P2PKHBitcoinAddress, CBitcoinAddress,
-    load_wallet, pick_utxo, build_signed_tx, sign_p2pkh, fetch_fee_rate, finish,
+    load_wallet, pick_utxos, print_inputs, build_signed_tx, sign_p2pkh, fetch_fee_rate, finish,
 )
 
 WALLET = "task1_wallet.json"
@@ -26,7 +26,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--to", required=True, help="địa chỉ testnet nhận tiền")
     ap.add_argument("--amount", type=int, default=None,
-                    help="số satoshi gửi (bỏ trống = gửi hết trừ phí)")
+                    help="số satoshi gửi (bỏ trống = gửi hết mọi UTXO trừ phí)")
     ap.add_argument("--txid")
     ap.add_argument("--vout", type=int)
     ap.add_argument("--value", type=int, help="giá trị UTXO (satoshi), dùng cùng --txid")
@@ -38,20 +38,25 @@ def main():
     w = load_wallet(WALLET)
     private_key = CBitcoinSecret(w["wif"])
     address = P2PKHBitcoinAddress.from_pubkey(private_key.pub)
-    assert str(address) == w["address"], "Ví không khớp địa chỉ"
+    if str(address) != w["address"]:
+        raise SystemExit(f"[!] {WALLET}: WIF ra địa chỉ {address}, không khớp {w['address']}.")
     script_pubkey = address.to_scriptPubKey()
     CBitcoinAddress(args.to)  # ném lỗi nếu địa chỉ nhận sai định dạng / sai mạng
 
-    utxo = pick_utxo(str(address), args.txid, args.vout, args.value, args.min_conf)
+    utxos = pick_utxos(str(address), args.txid, args.vout, args.value, args.min_conf)
     fee_rate = args.fee_rate if args.fee_rate else (
         fetch_fee_rate() if args.txid is None else common.DEFAULT_FEE_RATE)
 
-    tx, fee = build_signed_tx(
-        utxo, args.to, args.amount, fee_rate,
-        change_script=script_pubkey,          # tiền thừa quay về chính địa chỉ này
-        script_pubkey=script_pubkey,
-        sign_fn=lambda tx: sign_p2pkh(tx, 0, private_key, script_pubkey),
-    )
+    try:
+        tx, fee, chosen = build_signed_tx(
+            utxos, args.to, args.amount, fee_rate,
+            change_script=script_pubkey,          # tiền thừa quay về chính địa chỉ này
+            script_pubkey=script_pubkey,
+            sign_fn=lambda tx, i: sign_p2pkh(tx, i, private_key, script_pubkey),
+        )
+    except (ValueError, common.ValidationError) as e:   # thiếu tiền / dust / script sai
+        raise SystemExit(f"[!] {type(e).__name__}: {e}")
+    print_inputs(chosen)
     print("[+] Script đã được xác thực cục bộ (scriptSig + scriptPubKey -> True)")
     finish(tx, fee, args.broadcast)
 

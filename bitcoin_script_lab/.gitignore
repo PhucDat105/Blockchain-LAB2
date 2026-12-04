@@ -1,0 +1,4 @@
+# Khóa riêng testnet - không commit / không nộp kèm nếu không cần
+task1_wallet.json
+task2_wallet.json
+__pycache__/

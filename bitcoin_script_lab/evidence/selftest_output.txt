@@ -1,0 +1,16 @@
+[PASS] P2PKH: chữ ký + pubkey đúng                                -> script hợp lệ 
+[PASS] P2PKH: người khác ký, dùng đúng pubkey của chủ (CHECKSIG)  -> script BỊ TỪ CHỐI (scriptPubKey returned false)
+[PASS] P2PKH: pubkey không khớp hash trong địa chỉ (EQUALVERIFY)  -> script BỊ TỪ CHỐI (EvalScript: OP_EQUALVERIFY failed)
+[PASS] P2PKH: sửa số tiền sau khi ký (chữ ký mất hiệu lực)        -> script BỊ TỪ CHỐI (scriptPubKey returned false)
+[PASS] Multisig 2-of-2: đủ 2 chữ ký, đúng thứ tự                  -> script hợp lệ 
+[PASS] Multisig 2-of-2: chỉ có 1 chữ ký                           -> script BỊ TỪ CHỐI (EvalScript: OP_CHECKMULTISIG args invalid: missing dummy value)
+[PASS] Multisig 2-of-2: sai thứ tự chữ ký (sig2, sig1)            -> script BỊ TỪ CHỐI (P2SH inner scriptPubKey returned false)
+[PASS] Multisig 2-of-2: thiếu OP_0 (lỗi off-by-one)               -> script BỊ TỪ CHỐI (EvalScript: OP_CHECKMULTISIG args invalid: missing dummy value)
+[PASS] Multisig 2-of-2: một chữ ký từ khóa lạ                     -> script BỊ TỪ CHỐI (P2SH inner scriptPubKey returned false)
+[PASS] Multisig 2-of-2: sai redeem script (hash không khớp)       -> script BỊ TỪ CHỐI (scriptPubKey returned false)
+[PASS] Builder P2PKH: 1 UTXO lớn nhất là đủ (largest-first)       -> 1 input, phí 454 sat, 225 byte, mọi input VerifyScript=True
+[PASS] Builder P2PKH: cần gộp 2 UTXO                              -> 2 input, phí 754 sat, 372 byte, mọi input VerifyScript=True
+[PASS] Builder Multisig: cần gộp 2 UTXO                           -> 2 input, phí 1198 sat, 594 byte, mọi input VerifyScript=True
+[PASS] Builder: tổng UTXO không đủ -> báo lỗi, không dựng tx      -> bị từ chối đúng (Không đủ tiền: tổng 3 UTXO = 230000 sat < cần 300000 
+
+Kết quả: 14/14 test đúng như mong đợi.

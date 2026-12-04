@@ -1,0 +1,24 @@
+=== P2PKH ===
+  push <sig>                         stack = [30440220…]
+  push <pubKey>                      stack = [30440220…, 038ca6ac…]
+  OP_DUP                             stack = [30440220…, 038ca6ac…, 038ca6ac…]
+  OP_HASH160                         stack = [30440220…, 038ca6ac…, 2c591327…]
+  push <pubKeyHash>                  stack = [30440220…, 038ca6ac…, 2c591327…, 2c591327…]
+  OP_EQUALVERIFY (bằng nhau -> bỏ 2) stack = [30440220…, 038ca6ac…]
+  OP_CHECKSIG                        stack = [True]
+  => kết quả: True
+
+=== P2SH 2-of-2 multisig ===
+ -- Giai đoạn 1: chạy scriptSig rồi scriptPubKey (HASH160 <h> EQUAL)
+  push OP_0                          stack = [OP_0(rỗng)]
+  push <sig1>                        stack = [OP_0(rỗng), 30440220…]
+  push <sig2>                        stack = [OP_0(rỗng), 30440220…, 30450221…]
+  push <redeemScript>                stack = [OP_0(rỗng), 30440220…, 30450221…, 5221030f…]
+  OP_HASH160                         stack = [OP_0(rỗng), 30440220…, 30450221…, edebfcb7…]
+  push <scriptHash>                  stack = [OP_0(rỗng), 30440220…, 30450221…, edebfcb7…, edebfcb7…]
+  OP_EQUAL                           stack = [OP_0(rỗng), 30440220…, 30450221…, True]
+  => hash(redeemScript) khớp scriptHash: True
+ -- Giai đoạn 2 (P2SH): chạy redeemScript với stack đã lưu: OP_0 sig1 sig2
+  OP_2 <pub1> <pub2> OP_2 OP_CHECKMULTISIG: sig1~pub1=True, sig2~pub2=True  => True
+  (OP_0 bị OP_CHECKMULTISIG 'ăn' do lỗi off-by-one, nên bắt buộc phải có)
+

@@ -43,6 +43,15 @@ python task2_multisig_spend.py --to <địa_chỉ_nhận> --broadcast
 - Lỗi mạng / 429 / 5xx được thử lại 3 lần.
 - Nếu không broadcast được qua script, dán raw hex vào trang "Broadcast transaction" của mempool.space/testnet4.
 
+## Minh chứng cho báo cáo
+Xem `RUNBOOK.md`. Tóm tắt:
+```
+python collect_evidence.py                                  # offline + UTXO + lock tx -> evidence/
+python task1_p2pkh_spend.py ... --evidence [--broadcast]    # tự ghi evidence/task1_<dryrun|broadcast>.txt/.json
+python collect_evidence.py --spend1 <TXID> --spend2 <TXID>  # tải tx on-chain, đối soát, sinh evidence/SUMMARY.md
+python collect_evidence.py --scan-only                      # quét lộ WIF trước khi nộp
+```
+
 ## Windows
 `common.py` tự tìm `libcrypto*.dll` đi kèm Python khi `ctypes.util.find_library('ssl')` trả về `None`
 (lỗi `TypeError ... LoadLibrary` khi import `bitcoin.wallet`). Không cần cài OpenSSL riêng.
@@ -60,6 +69,7 @@ python make_wallets.py      # nhập ẩn 3 WIF, kiểm tra khớp địa chỉ 
 | `task2_multisig_generate.py` / `task2_multisig_spend.py` | Task 2 |
 | `selftest.py`, `stack_trace_demo.py` | Kiểm thử offline, minh họa stack |
 | `make_wallets.py` | Tạo file ví từ WIF cũ (nhập ẩn) |
+| `collect_evidence.py`, `RUNBOOK.md` | Thu thập / đối soát minh chứng, quy trình kiểm chứng |
 
 ## Lưu ý
 - `task*_wallet.json` chứa **private key (WIF)** – chỉ dùng cho testnet, đừng nộp kèm/commit.

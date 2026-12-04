@@ -33,10 +33,17 @@ def main():
     ap.add_argument("--fee-rate", type=float, default=None, help="sat/vByte")
     ap.add_argument("--min-conf", type=int, default=1, help="0 = chấp nhận UTXO chưa xác nhận")
     ap.add_argument("--broadcast", action="store_true")
+    ap.add_argument("--evidence", action="store_true",
+                    help="ghi output + JSON vào evidence/task1_<dryrun|broadcast>.*")
     args = ap.parse_args()
+    if args.evidence:
+        common.start_evidence("task1", args.broadcast)
 
     w = load_wallet(WALLET)
-    private_key = CBitcoinSecret(w["wif"])
+    try:
+        private_key = CBitcoinSecret(w["wif"])
+    except Exception:   # không in lại WIF
+        raise SystemExit(f"[!] WIF trong {WALLET} không hợp lệ (sai định dạng / checksum).")
     address = P2PKHBitcoinAddress.from_pubkey(private_key.pub)
     if str(address) != w["address"]:
         raise SystemExit(f"[!] {WALLET}: WIF ra địa chỉ {address}, không khớp {w['address']}.")
@@ -58,7 +65,7 @@ def main():
         raise SystemExit(f"[!] {type(e).__name__}: {e}")
     print_inputs(chosen)
     print("[+] Script đã được xác thực cục bộ (scriptSig + scriptPubKey -> True)")
-    finish(tx, fee, args.broadcast)
+    finish(tx, fee, args.broadcast, chosen)
 
 
 if __name__ == "__main__":

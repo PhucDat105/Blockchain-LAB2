@@ -19,6 +19,11 @@ import time
 
 import requests
 
+# Windows: khi pipe/redirect, stdout mặc định cp1252 -> in tiếng Việt lỗi UnicodeEncodeError.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure") and (_stream.encoding or "").lower() != "utf-8":
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 
 def _patch_libcrypto_lookup():
     """
@@ -301,7 +306,87 @@ def print_inputs(chosen):
         print(f"[+] UTXO sẽ dùng: {u['txid']}:{u['vout']}  ({u['value']} sat)")
 
 
-def finish(tx, fee, do_broadcast):
+# --------------------------------------------------------------------------
+# Minh chứng: tự ghi output (UTF-8) + bản ghi JSON vào evidence/
+# --------------------------------------------------------------------------
+EVIDENCE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evidence")
+_evidence = {}
+
+
+class _Tee:
+    def __init__(self, console, logfile):
+        self.console, self.logfile = console, logfile
+
+    def write(self, s):
+        self.console.write(s)
+        self.logfile.write(s)
+        self.logfile.flush()
+        return len(s)
+
+    def flush(self):
+        self.console.flush()
+        self.logfile.flush()
+
+    def __getattr__(self, name):
+        return getattr(self.console, name)
+
+
+def redact_argv(argv):
+    """Che giá trị của --wif để không lọt WIF vào file minh chứng."""
+    out, hide = [], False
+    for a in argv:
+        if hide:
+            out.append("***")
+            hide = False
+        elif a == "--wif":
+            out.append(a)
+            hide = True
+        elif a.startswith("--wif="):
+            out.append("--wif=***")
+        else:
+            out.append(a)
+    return out
+
+
+def start_evidence(task, broadcast):
+    """Bật ghi minh chứng cho lệnh spend: evidence/<task>_<dryrun|broadcast>.txt + .json"""
+    import platform
+    from datetime import datetime, timezone
+    os.makedirs(EVIDENCE_DIR, exist_ok=True)
+    name = f"{task}_{'broadcast' if broadcast else 'dryrun'}"
+    f = open(os.path.join(EVIDENCE_DIR, name + ".txt"), "w", encoding="utf-8")
+    f.write(f"# {datetime.now(timezone.utc).isoformat(timespec='seconds')} | "
+            f"{platform.platform()} | Python {platform.python_version()} | API {API_BASE}\n"
+            f"$ python {' '.join(redact_argv(sys.argv))}\n\n")
+    sys.stdout = _Tee(sys.stdout, f)
+    sys.stderr = _Tee(sys.stderr, f)     # lỗi sys.exit(...) cũng được ghi lại
+    _evidence.update(name=name, task=task)
+    print(f"[i] Ghi minh chứng vào evidence/{name}.txt và .json")
+
+
+def _save_evidence_json(tx, fee, chosen, broadcast_txid):
+    if not _evidence:
+        return
+    from datetime import datetime, timezone
+    record = {
+        "task": _evidence["task"],
+        "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "api": API_BASE,
+        "txid_expected": b2lx(tx.GetTxid()),
+        "txid_broadcast": broadcast_txid,
+        "fee_sat": fee,
+        "size_bytes": len(tx.serialize()),
+        "inputs": chosen or [],
+        "outputs": [{"value": o.nValue, "address": str(CBitcoinAddress.from_scriptPubKey(o.scriptPubKey))}
+                    for o in tx.vout],
+        "raw_hex": b2x(tx.serialize()),
+    }
+    path = os.path.join(EVIDENCE_DIR, _evidence["name"] + ".json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(record, f, indent=2, ensure_ascii=False)
+
+
+def finish(tx, fee, do_broadcast, chosen=None):
     raw = b2x(tx.serialize())
     expected = b2lx(tx.GetTxid())
     print(f"[+] Phí: {fee} sat | kích thước: {len(tx.serialize())} byte"
@@ -309,10 +394,13 @@ def finish(tx, fee, do_broadcast):
     print(f"[+] txid (dự kiến): {expected}")
     print(f"[+] Raw tx hex:\n{raw}")
     if do_broadcast:
+        _save_evidence_json(tx, fee, chosen, None)   # lưu trước: broadcast lỗi vẫn còn raw hex
         txid = broadcast_tx(raw)
+        _save_evidence_json(tx, fee, chosen, txid)
         print(f"[+] ĐÃ BROADCAST. txid = {txid}\n    Xem tại: {explorer_url(txid)}")
         if txid != expected:
             print(f"[!] CẢNH BÁO: txid node trả về khác txid dự kiến ({expected}).")
     else:
+        _save_evidence_json(tx, fee, chosen, None)
         print("\n[i] Chưa broadcast (dry-run). Thêm --broadcast để phát lên mạng, "
               "hoặc dán hex ở trên vào trang 'broadcast transaction' của mempool.space/testnet4.")

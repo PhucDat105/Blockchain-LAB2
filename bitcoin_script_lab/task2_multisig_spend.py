@@ -28,7 +28,11 @@ def main():
     ap.add_argument("--fee-rate", type=float, default=None)
     ap.add_argument("--min-conf", type=int, default=1)
     ap.add_argument("--broadcast", action="store_true")
+    ap.add_argument("--evidence", action="store_true",
+                    help="ghi output + JSON vào evidence/task2_<dryrun|broadcast>.*")
     args = ap.parse_args()
+    if args.evidence:
+        common.start_evidence("task2", args.broadcast)
 
     w = load_wallet(WALLET)
     redeem_script = CScript(bytes.fromhex(w["redeem_script"]))
@@ -42,7 +46,10 @@ def main():
     wifs = args.wif or w.get("wifs")
     if not wifs or len(wifs) < 2:
         raise SystemExit("[!] 2-of-2 cần ĐỦ 2 private key (trong ví hoặc qua --wif).")
-    privs = [CBitcoinSecret(x) for x in wifs]
+    try:
+        privs = [CBitcoinSecret(x) for x in wifs]
+    except Exception:   # không in lại WIF
+        raise SystemExit("[!] Có WIF không hợp lệ (sai định dạng / checksum).")
     unknown = [p for p in privs if bytes(p.pub) not in redeem_pubkeys]
     if unknown:
         raise SystemExit("[!] Có private key không thuộc redeem script này.")
@@ -64,7 +71,7 @@ def main():
         raise SystemExit(f"[!] {type(e).__name__}: {e}")
     print_inputs(chosen)
     print("[+] Script đã được xác thực cục bộ (OP_0 <sig1> <sig2> <redeemScript> -> True)")
-    finish(tx, fee, args.broadcast)
+    finish(tx, fee, args.broadcast, chosen)
 
 
 if __name__ == "__main__":

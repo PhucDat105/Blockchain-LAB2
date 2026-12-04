@@ -72,7 +72,16 @@ Ca lỗi: ví rỗng → hướng dẫn faucet; `--fee-rate 0.5` → từ chối
 
 ---
 
-## 4. Thay đổi cần cập nhật trong runbook
+## 4. Minh chứng (commit sau `370254e`)
+
+- Spend có cờ `--evidence`: tự ghi `evidence/task*_<dryrun|broadcast>.txt` (UTF-8, kèm stderr, che `--wif`) và `.json` (txid, input, output, phí, raw hex; lưu **trước** khi broadcast để lỗi vẫn còn raw hex).
+- `collect_evidence.py`: chạy selftest/stack trace, tải UTXO + lock tx + spend tx, suy lock TXID từ vin, đối soát 6 điều kiện, quét WIF (regex WIF testnet + so với WIF thật trong ví), sinh `evidence/SUMMARY.md` = bảng “Mẫu kết quả”.
+- stdout tự chuyển UTF-8 → không cần `$env:PYTHONUTF8` trên Windows; tránh lỗi UTF-16 của `tee` trong PowerShell 5.
+- Quy trình đầy đủ: **`RUNBOOK.md`** (thay runbook v1).
+- Đã thu sẵn trong `evidence/`: `env.txt`, `selftest_output.txt`, `stack_trace_output.txt`, `task{1,2}_utxo_now.json`, `task{1,2}_lock_tx.json`, `SUMMARY.md`.
+- Còn thiếu (cần WIF / chụp tay): dry-run, broadcast, spend tx, 4 ảnh.
+
+## 4b. Thay đổi so với runbook v1
 
 - Bước 2: `selftest.py` in **14** dòng `[PASS]`, dòng cuối `Kết quả: 14/14 test đúng như mong đợi.` Ca 2 đổi tên thành `P2PKH: người khác ký, dùng đúng pubkey của chủ (CHECKSIG)`.
 - Bước 4: `make_wallets.py` đã có sẵn trong repo, không cần tạo tay.
@@ -85,11 +94,11 @@ Ca lỗi: ví rỗng → hướng dẫn faucet; `--fee-rate 0.5` → từ chối
 | # | Việc | Người làm |
 |---|---|---|
 | 1 | Review code trên branch này (checklist mục 6) | Team coding |
-| 2 | Bước 4: `python make_wallets.py` (nhập ẩn 3 WIF) | Người giữ khóa |
-| 3 | Bước 5–6: dry-run rồi `--broadcast` 2 lệnh, chụp console | Người giữ khóa |
-| 4 | Bước 7: chờ xác nhận, lấy fee/size/weight/block, chụp explorer | Người giữ khóa |
-| 5 | Bước 8: chạy Bước 1–2 trên Windows, kỳ vọng 14/14 | Ai có máy Windows |
-| 6 | Điền bảng kết quả runbook vào báo cáo v03 | Người viết báo cáo |
+| 2 | `RUNBOOK.md` Bước 4: `python make_wallets.py` (nhập ẩn 3 WIF) | Người giữ khóa |
+| 3 | Bước 5–6: dry-run rồi `--broadcast`, cả hai kèm `--evidence`; chụp console | Người giữ khóa |
+| 4 | Bước 7: `python collect_evidence.py --spend1 … --spend2 …`; chụp explorer | Người giữ khóa |
+| 5 | Bước 8: Windows, `python collect_evidence.py --offline` → 14/14 | Ai có máy Windows |
+| 6 | Chép bảng trong `evidence/SUMMARY.md` vào báo cáo v03 | Người viết báo cáo |
 
 ---
 

@@ -10,7 +10,7 @@ import pytest
 # khi thành viên đặt `BITCOIN_NETWORK=testnet4` trong file `.env` cá nhân lúc thực nghiệm.
 os.environ["BITCOIN_NETWORK"] = "testnet"
 for _env_key in ("TESTNET_API_BASE_URL", "TESTNET_API_FALLBACK_URL", "TESTNET_EXPLORER_TX_PREFIX"):
-    os.environ.pop(_env_key, None)
+    os.environ[_env_key] = ""
 
 from src.config import AppConfig, init_bitcoin_network  # noqa: E402
 
